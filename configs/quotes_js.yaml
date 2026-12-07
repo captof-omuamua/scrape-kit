@@ -1,0 +1,17 @@
+name: quotes-js
+description: "JavaScript-rendered quotes (quotes.toscrape.com/js), needs a real browser."
+start_url: https://quotes.toscrape.com/js/
+mode: js
+model: quote
+key: [text, author]
+label: text
+delay: 0.25
+wait_for: div.quote
+listing:
+  item: div.quote
+  next: li.next a
+  fields:
+    text:       {selector: span.text, strip: "\u201c\u201d"}
+    author:     {selector: small.author}
+    author_url: {selector: "span a", type: url}
+    tags:       {selector: a.tag, multi: true}

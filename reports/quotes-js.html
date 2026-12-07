@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run report - quotes-js #3</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--ink:#0B1634;--navy:#1E3C6E;--slate:#8294A8;--sand:#EBAE7F;--ember:#E76C28;--paper:#F6F3EE;--line:#E1D8C7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:#fff;padding:28px 0 26px;border-bottom:4px solid var(--ember)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+header .eyebrow{color:var(--sand);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+header h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.02em;font-weight:700}
+header p{margin:0;color:#c5cddb;font-size:14px}
+header .meta{margin-top:14px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--slate)}
+header .meta b{color:#fff;font-weight:600}
+h2{font-size:18px;margin:38px 0 4px;letter-spacing:-.01em}
+h2+p.sub{margin:0 0 14px;color:var(--slate);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:-22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 0 rgba(11,22,52,.04)}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.kpi .l{font-size:12px;color:var(--slate);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.kpi.good .v{color:#1d7a46}.kpi.warn .v{color:var(--ember)}
+.banner{background:#fff4e8;border:1px solid var(--sand);border-left:4px solid var(--ember);border-radius:8px;padding:12px 16px;margin:22px 0 0;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px}
+td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fbf9f5}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--ember);font-weight:600}.down{color:#1d7a46;font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--line);color:var(--ink)}
+.pill.bad{background:#fbe0cf;color:#9a3a08}.pill.ok{background:#dcefe3;color:#1d6a3f}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:120px}.bar i{display:block;height:8px;background:var(--ember);border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;color:var(--slate)}
+.chip b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--slate)}
+footer{margin:46px 0 30px;color:var(--slate);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+code{background:#ece6da;padding:1px 5px;border-radius:4px;font-size:12.5px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style></head><body><header><div class="wrap"><div class="eyebrow">Scrape run report</div><h1>quotes-js</h1><p>JavaScript-rendered quotes (quotes.toscrape.com/js), needs a real browser.</p><div class="meta"><span>Run <b>#3</b></span><span>Finished <b>2026-12-07 12:16:16 UTC</b></span><span>Engine <b>Playwright (Chromium)</b></span><span>Source <b>https://quotes.toscrape.com/js/</b></span></div></div></header><div class="wrap"><div class="kpis"><div class="kpi "><div class="v">100</div><div class="l">Valid items</div></div><div class="kpi good"><div class="v">100.0%</div><div class="l">Validation pass rate</div></div><div class="kpi "><div class="v">12s</div><div class="l">Run time</div></div><div class="kpi "><div class="v">10</div><div class="l">Pages fetched</div></div><div class="kpi good"><div class="v">0</div><div class="l">Failed / blocked pages</div></div></div><h2>Data quality</h2><p class="sub">Every record is deduplicated on its key and validated against a pydantic schema before export.</p><div class="chips"><div class="chip"><b>100</b>Raw records</div><div class="chip"><b>0</b>Duplicates dropped</div><div class="chip"><b>100</b>Unique records</div><div class="chip"><b>0</b>Failed validation</div><div class="chip"><b>0</b>Retries used</div></div><table><thead><tr><th>Field</th><th>Kind</th><th class="num">Missing</th><th>Share of records</th></tr></thead><tbody><tr><td><code>text</code></td><td>required</td><td class="num">0</td><td><div class="bar"><i style="width:0.0%"></i></div></td></tr><tr><td><code>author</code></td><td>required</td><td class="num">0</td><td><div class="bar"><i style="width:0.0%"></i></div></td></tr><tr><td><code>author_url</code></td><td>optional</td><td class="num">100</td><td><div class="bar"><i style="width:100.0%"></i></div></td></tr><tr><td><code>tags</code></td><td>optional</td><td class="num">3</td><td><div class="bar"><i style="width:3.0%"></i></div></td></tr></tbody></table><div class="empty" style="margin-top:14px">No quality issues: no missing required fields, bad prices or duplicates in this run.</div><h2>Changes since the previous run</h2><div class="empty">First run for this spider: nothing to compare yet. Run it again (or <code>scrape simulate</code>) to see a diff.</div><h2>Run history</h2><table><thead><tr><th>Run</th><th>Finished (UTC)</th><th class="num">Valid items</th><th class="num">Pass rate</th><th class="num">Time</th><th>Type</th></tr></thead><tbody><tr><td>#3</td><td>2026-12-07 12:16:16</td><td class="num">100</td><td class="num">100.0%</td><td class="num">12s</td><td><span class="pill ok">scraped</span></td></tr></tbody></table><footer>Generated by scrape-kit. Scrapes practice sites built for the purpose; robots.txt is checked before every host, requests are rate-limited and retried with backoff.</footer></div></body></html>

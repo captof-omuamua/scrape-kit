@@ -1,0 +1,31 @@
+# Books to Scrape: static, paginated listing + one product page per book.
+name: books
+description: "Catalogue prices and product details from books.toscrape.com (a practice site)."
+start_url: https://books.toscrape.com/index.html
+mode: static
+model: book
+key: [url]
+label: title
+currency: "\u00a3"
+delay: 0.25          # seconds between requests (polite)
+retries: 4
+backoff: 1.0         # exponential: 1s, 2s, 4s, 8s
+
+listing:
+  item: article.product_pod
+  next: li.next a
+  max_pages: 100
+  fields:
+    title:    {selector: h3 a, attr: title}
+    url:      {selector: h3 a, type: url}
+    price:    {selector: p.price_color, type: price}
+    rating:   {selector: p.star-rating, type: rating}
+    in_stock: {selector: p.availability, type: instock}
+
+detail:
+  url_field: url
+  fields:
+    upc:         {selector: "table.table-striped tr:nth-child(1) td"}
+    category:    {selector: "ul.breadcrumb li:nth-child(3) a"}
+    stock_count: {selector: p.availability, type: int, regex: '\((\d+) available\)'}
+    description: {selector: "#product_description + p"}

@@ -1,0 +1,17 @@
+name: quotes
+description: "Static paginated quotes from quotes.toscrape.com (practice site)."
+start_url: https://quotes.toscrape.com/
+mode: static
+model: quote
+key: [text, author]
+label: text
+delay: 0.25
+
+listing:
+  item: div.quote
+  next: li.next a
+  fields:
+    text:       {selector: span.text, strip: "\u201c\u201d"}
+    author:     {selector: small.author}
+    author_url: {selector: "span a", type: url}
+    tags:       {selector: a.tag, multi: true}

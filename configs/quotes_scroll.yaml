@@ -1,0 +1,18 @@
+name: quotes-scroll
+description: "Infinite-scroll quotes (quotes.toscrape.com/scroll), loaded by scrolling in Chromium."
+start_url: https://quotes.toscrape.com/scroll
+mode: js
+model: quote
+key: [text, author]
+label: text
+delay: 0.25
+wait_for: div.quote
+listing:
+  item: div.quote
+  scroll: true
+  max_scrolls: 30
+  fields:
+    text:       {selector: span.text, strip: "\u201c\u201d"}
+    author:     {selector: small.author}
+    author_url: {selector: "span a", type: url}
+    tags:       {selector: a.tag, multi: true}
